@@ -7,6 +7,7 @@ import { Freezer }            from './refrigerator/freezer.js';
 import { ControlLock }        from './refrigerator/controlLock.js';
 import { ConvertibleDrawer }  from './refrigerator/convertibleDrawer.js';
 import { DispenserLight }     from './refrigerator/dispenserLight.js';
+import { DoorSensor }         from './refrigerator/doorSensor.js';
 import { EnergySensor }       from './refrigerator/energy.js';
 import { IceMaker }           from './refrigerator/iceMaker.js';
 import { InteriorLight }      from './refrigerator/interiorLight.js';
@@ -32,6 +33,11 @@ import { DeviceService }      from 'ge-smarthq';
       
     if (this.config.addDispenserLight) {
       new DispenserLight(this, accessory, deviceServices, deviceId);}
+
+    if (this.config.addDoorSensor && !this.config.excludeFridgeServices) {
+      new DoorSensor(this, accessory, deviceServices, deviceId);}
+    else {
+      DoorSensor.removeCachedService(this, accessory, deviceId);}
 
     if (this.config.addEnergyMonitor) {
       new EnergySensor(this, accessory, deviceServices, deviceId);}

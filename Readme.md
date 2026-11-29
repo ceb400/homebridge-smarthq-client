@@ -15,6 +15,7 @@ The refrigerator services include controls for:
 * controls lock
 * convertible drawer modes
 * dispenser light
+* door contact sensor (open when any door is open)
 * icemaker
 * interior light
 * sabbath mode
@@ -95,6 +96,7 @@ Or manually edit the config file with
     "addControlLock": true,
     "addConvertibleDrawer": true,
     "addDispenserLight": true,
+    "addDoorSensor": true,
     "addIceMaker": true,
     "addInteriorLight": true,
     "addSabbathMode": true,
