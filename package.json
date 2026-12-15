@@ -1,123 +1,123 @@
 {
-  "name": "homebridge-smarthq-client",
-  "version": "1.3.1",
-  "private": false,
-  "description": "Plugin for controlling GE refrigerator, dishwasher, air conditioner via SmartHQ API.",
-  "keywords": [
-    "homebridge-plugin",
-    "SmartHQ",
-    "GE Refrigerator",
-    "refrigerator",
-    "GE Refrigerator",
-    "dehumidifier",
-    "GE Dehumidifier",
-    "GE Dishwasher",
-    "dishwasher",
-    "GE Air Conditioner",
-    "air conditioner",
-    "AC",
-    "smart appliance",
-    "OAuth2"
-  ],
-  "homepage": "https://github.com/ceb400/homebridge-smarthq-client#readme",
-  "bugs": {
-    "url": "https://github.com/ceb400/homebridge-smarthq-client/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ceb400/homebridge-smarthq-client.git"
-  },
-  "license": "MIT",
-  "author": "C Baumann",
-  "type": "module",
-  "main": "dist/index.js",
-  "types": "./dist/index.d.ts",
-  "directories": {
-    "test": "test"
-  },
-  "scripts": {
-    "build": "npm run lint && rimraf ./dist && tsc",
-    "lint": "eslint . --max-warnings=0",
-    "prepublishOnly": "npm run lint && npm run build",
-    "pub": "npm version patch --force && npm publish",
-    "test": "jest --config jest.config.mjs --passWithNoTests",
-    "semantic-release": "semantic-release",
-    "watch": "npm run build && npm link && nodemon"
-  },
-  "dependencies": {
-    "@matter/main": "^0.17.0-alpha.0-20260422-79d4eee90",
-    "axios": "^1.13.6",
-    "chalk": "^5.6.2",
-    "express": "^5.2.1",
-    "ge-smarthq": "^1.1.1",
-    "homebridge-lib": "^7.3.2",
-    "node-fetch": "^3.3.2",
-    "node-persist": "^4.0.4",
-    "open": "^11.0.0",
-    "url-parse": "^1.5.10",
-    "ws": "^8.19.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@semantic-release/changelog": "^6.0.3",
-    "@semantic-release/git": "^10.0.1",
-    "@semantic-release/github": "^10.0.0",
-    "@semantic-release/npm": "^13.1.5",
-    "@types/express": "^5.0.6",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^25.5.0",
-    "@types/node-persist": "^3.1.8",
-    "@types/ws": "^8.18.1",
-    "eslint": "^10.0.3",
-    "globals": "^17.4.0",
-    "homebridge": "^2.1.0",
-    "jest": "^30.4.2",
-    "nodemon": "^3.1.14",
-    "prettier": "^3.9.8",
-    "rimraf": "^6.1.3",
-    "semantic-release": "^25.0.9",
-    "ts-jest": "^29.4.12",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.57.1"
-  },
-  "release": {
-    "branches": [
-      "main",
-      "master"
-    ],
-    "plugins": [
-      "@semantic-release/commit-analyzer",
-      "@semantic-release/release-notes-generator",
-      [
-        "@semantic-release/changelog",
-        {
-          "changelogFile": "CHANGELOG.md"
-        }
-      ],
-      [
-        "@semantic-release/npm",
-        {
-          "npmPublish": true
-        }
-      ],
-      [
-        "@semantic-release/git",
-        {
-          "assets": [
-            "package.json",
-            "package-lock.json",
-            "CHANGELOG.md"
-          ],
-          "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
-        }
-      ],
-      "@semantic-release/github"
-    ]
-  },
-  "engines": {
-    "node": "^22.10.0 || ^24.0.0",
-    "homebridge": "^2.0.0-beta.0"
-  },
-  "displayName": "Homebridge GE SmartHQ client"
+	"name": "homebridge-smarthq-client",
+	"version": "1.3.1-beta.18",
+	"private": false,
+	"description": "Plugin for controlling GE refrigerator, dishwasher, air conditioner via SmartHQ API.",
+	"keywords": [
+		"homebridge-plugin",
+		"SmartHQ",
+		"GE Refrigerator",
+		"refrigerator",
+		"GE Refrigerator",
+		"dehumidifier",
+		"GE Dehumidifier",
+		"GE Dishwasher",
+		"dishwasher",
+		"GE Air Conditioner",
+		"air conditioner",
+		"AC",
+		"smart appliance",
+		"OAuth2"
+	],
+	"homepage": "https://github.com/ceb400/homebridge-smarthq-client#readme",
+	"bugs": {
+		"url": "https://github.com/ceb400/homebridge-smarthq-client/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ceb400/homebridge-smarthq-client.git"
+	},
+	"license": "MIT",
+	"author": "C Baumann",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "./dist/index.d.ts",
+	"directories": {
+		"test": "test"
+	},
+	"scripts": {
+		"build": "npm run lint && rimraf ./dist && tsc",
+		"lint": "eslint . --max-warnings=0",
+		"prepublishOnly": "npm run lint && npm run build",
+		"pub": "npm version patch --force && npm publish",
+		"test": "jest --config jest.config.mjs --passWithNoTests",
+		"semantic-release": "semantic-release",
+		"watch": "npm run build && npm link && nodemon"
+	},
+	"dependencies": {
+		"@matter/main": "^0.17.0-alpha.0-20260422-79d4eee90",
+		"axios": "^1.13.6",
+		"chalk": "^5.6.2",
+		"express": "^5.2.1",
+		"ge-smarthq": "^1.1.1",
+		"homebridge-lib": "^7.3.2",
+		"node-fetch": "^3.3.2",
+		"node-persist": "^4.0.4",
+		"open": "^11.0.0",
+		"url-parse": "^1.5.10",
+		"ws": "^8.19.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@semantic-release/changelog": "^6.0.3",
+		"@semantic-release/git": "^10.0.1",
+		"@semantic-release/github": "^10.0.0",
+		"@semantic-release/npm": "^13.1.5",
+		"@types/express": "^5.0.6",
+		"@types/jest": "^30.0.0",
+		"@types/node": "^25.5.0",
+		"@types/node-persist": "^3.1.8",
+		"@types/ws": "^8.18.1",
+		"eslint": "^10.0.3",
+		"globals": "^17.4.0",
+		"homebridge": "^2.1.0",
+		"jest": "^30.4.2",
+		"nodemon": "^3.1.14",
+		"prettier": "^3.9.8",
+		"rimraf": "^6.1.3",
+		"semantic-release": "^25.0.9",
+		"ts-jest": "^29.4.12",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.57.1"
+	},
+	"release": {
+		"branches": [
+			"main",
+			"master"
+		],
+		"plugins": [
+			"@semantic-release/commit-analyzer",
+			"@semantic-release/release-notes-generator",
+			[
+				"@semantic-release/changelog",
+				{
+					"changelogFile": "CHANGELOG.md"
+				}
+			],
+			[
+				"@semantic-release/npm",
+				{
+					"npmPublish": true
+				}
+			],
+			[
+				"@semantic-release/git",
+				{
+					"assets": [
+						"package.json",
+						"package-lock.json",
+						"CHANGELOG.md"
+					],
+					"message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+				}
+			],
+			"@semantic-release/github"
+		]
+	},
+	"engines": {
+		"node": "^22.10.0 || ^24.0.0",
+		"homebridge": "^2.0.0-beta.0"
+	},
+	"displayName": "Homebridge GE SmartHQ client"
 }
