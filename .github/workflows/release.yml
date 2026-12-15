@@ -34,8 +34,6 @@ jobs:
 
       - name: Run Tests
         run: npm test --if-present
-        env:
-          NODE_OPTIONS: --experimental-vm-modules
 
       - name: Semantic Release
         env:
