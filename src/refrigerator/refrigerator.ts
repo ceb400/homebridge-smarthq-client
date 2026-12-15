@@ -10,6 +10,13 @@ import {
 import { SmartHQClient, DeviceService } from 'ge-smarthq';
 import { SmartHqPlatform } from '../platform.js';
 import { ServiceMessage } from '../index.js';
+import {
+	FRESH_FOOD_DEVICE_TYPE,
+	findCurrentTemperatureService,
+	findSetpointService,
+	getCompartments,
+	getSetpointLimits,
+} from './compartments.js';
 import chalk from 'chalk';
 
 /**
@@ -107,6 +114,16 @@ export class Refrigerator {
 			this.client.debug('No alerts returned from getDeviceAlerts for refrigerator');
 		}
 
+		// Freezer-only column units have no fresh food compartment
+		if (!getCompartments(this.deviceServices).freshFood) {
+			this.client.debug('No fresh food compartment found, Refrigerator thermostat not added');
+			const cachedThermostat = this.accessory.getService('Refrigerator');
+			if (cachedThermostat) {
+				this.accessory.removeService(cachedThermostat);
+			}
+			return;
+		}
+
 		//=====================================================================================
 		// create a new Thermostat service for the Refrigerator
 		//=====================================================================================
@@ -170,10 +187,14 @@ export class Refrigerator {
 
 		// Change properties for the characteristic for a GE Profile Refrigerator temperature range is 1.111C (34F) to 5.556C (42F)
 		// Values obtained from SmartHQ Api service config for refrigerator.freshfood.temperature   see HB log output when debug is enabled
+		// The range in the service config is used instead when the device reports one
+		const limits = getSetpointLimits(
+			findSetpointService(this.deviceServices, FRESH_FOOD_DEVICE_TYPE),
+		);
 		try {
 			targetTempCharacteristic.setProps({
-				minValue: 1.111,
-				maxValue: 5.556,
+				minValue: limits?.minValue ?? 1.111,
+				maxValue: limits?.maxValue ?? 5.556,
 				minStep: 0.1,
 			});
 		} catch (error) {
@@ -198,7 +219,7 @@ export class Refrigerator {
 
 		refrigeratorThermostat
 			.getCharacteristic(this.Characteristic.TargetTemperature)
-			.onGet(this.getFridgeTemperature.bind(this))
+			.onGet(this.getFridgeTargetTemperature.bind(this))
 			.onSet(this.setFridgeTemperature.bind(this));
 
 		refrigeratorThermostat
@@ -224,35 +245,39 @@ export class Refrigerator {
 	// Refrigerator Temperature Handlers using SmartHQ API commands in smartHqApi.ts
 	//=====================================================================================
 	async getFridgeTemperature(): Promise<number> {
-		let temp = 0;
-		for (const service of this.deviceServices) {
-			if (
-				service.serviceDeviceType ===
-					'cloud.smarthq.device.refrigerator.freshfood' &&
-				service.serviceType === 'cloud.smarthq.service.temperature'
-			) {
-				try {
-					const response = await this.client.getServiceDetails(
-						this.deviceId,
-						service.serviceId,
-					);
-					if (response?.state?.celsiusConverted == null) {
-						this.client.debug(
-							'No state.celsiusConverted returned from getFridgeTemperature state',
-						);
-						temp = 2.78; // Return 2.78C (37F) if no data
+		return this.getServiceTemperature(
+			findCurrentTemperatureService(this.deviceServices, FRESH_FOOD_DEVICE_TYPE),
+		);
+	}
 
-						return temp;
-					}
-					temp = Number(response.state.celsiusConverted);
-					break;
-				} catch (error) {
-					this.client.debug('Error getting Refrigerator Temperature: ' + error);
-					return 2.78; // Return 2.78C (37F) on error
-				}
-			}
+	//=====================================================================================
+	async getFridgeTargetTemperature(): Promise<number> {
+		return this.getServiceTemperature(
+			findSetpointService(this.deviceServices, FRESH_FOOD_DEVICE_TYPE),
+		);
+	}
+
+	//=====================================================================================
+	async getServiceTemperature(service: DeviceService | undefined): Promise<number> {
+		if (!service) {
+			return 2.78; // Return 2.78C (37F) if no service
 		}
-		return temp;
+		try {
+			const response = await this.client.getServiceDetails(
+				this.deviceId,
+				service.serviceId,
+			);
+			if (response?.state?.celsiusConverted == null) {
+				this.client.debug(
+					'No state.celsiusConverted returned from getFridgeTemperature state',
+				);
+				return 2.78; // Return 2.78C (37F) if no data
+			}
+			return Number(response.state.celsiusConverted);
+		} catch (error) {
+			this.client.debug('Error getting Refrigerator Temperature: ' + error);
+			return 2.78; // Return 2.78C (37F) on error
+		}
 	}
 
 	//=====================================================================================

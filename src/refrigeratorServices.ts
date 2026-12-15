@@ -1,6 +1,6 @@
 // These functions setup the various services for a refrigerator appliance
 // imported into platform.ts
-// Refrigerator and Freezer are always added; the rest are optional based on config settings
+// Refrigerator and Freezer are added when the appliance has that compartment; the rest are optional based on config settings
 
 import { Refrigerator }       from './refrigerator/refrigerator.js';
 import { Freezer }            from './refrigerator/freezer.js';

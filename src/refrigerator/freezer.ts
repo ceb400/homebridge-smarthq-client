@@ -9,6 +9,13 @@ import {
 } from 'homebridge';
 import { SmartHQClient, DeviceService } from 'ge-smarthq';
 import { SmartHqPlatform } from '../platform.js';
+import {
+	FREEZER_DEVICE_TYPE,
+	findCurrentTemperatureService,
+	findSetpointService,
+	getCompartments,
+	getSetpointLimits,
+} from './compartments.js';
 
 /**
  * Platform Accessory
@@ -42,6 +49,16 @@ export class Freezer {
 			redirectUri: platform.config.redirectUri,
 			debug: platform.config.debug || false,
 		});
+
+		// Refrigerator-only column units have no freezer compartment
+		if (!getCompartments(this.deviceServices).freezer) {
+			this.client.debug('No freezer compartment found, Freezer thermostat not added');
+			const cachedThermostat = this.accessory.getService('Freezer');
+			if (cachedThermostat) {
+				this.accessory.removeService(cachedThermostat);
+			}
+			return;
+		}
 
 		this.client.debug('Adding Freezer Thermostat');
 
@@ -105,11 +122,15 @@ export class Freezer {
 		//=====================================================================================
 		// Change properties for the characteristic for a GE Profile Refrigerator temperature range is -21.111C (-6F) to -15C (5F)
 		// Values obtained from SmartHQ Api service config for refrigerator.freezer.temperature   see HB log output when debug is enabled
+		// The range in the service config is used instead when the device reports one
 		//=====================================================================================
+		const limits = getSetpointLimits(
+			findSetpointService(this.deviceServices, FREEZER_DEVICE_TYPE),
+		);
 		try {
 			targetTempCharacteristicFreezer.setProps({
-				minValue: -21.111,
-				maxValue: -15.0,
+				minValue: limits?.minValue ?? -21.111,
+				maxValue: limits?.maxValue ?? -15.0,
 				minStep: 0.1,
 			});
 		} catch (error) {
@@ -158,39 +179,40 @@ export class Freezer {
 
 	//=====================================================================================
 	async getFreezerTemperature(): Promise<CharacteristicValue> {
-		let temp = 0;
-		for (const service of this.deviceServices) {
-			if (
-				service.serviceDeviceType ===
-					'cloud.smarthq.device.refrigerator.freezer' &&
-				service.serviceType === 'cloud.smarthq.service.temperature'
-			) {
-				try {
-					const response = await this.client.getServiceDetails(
-						this.deviceId,
-						service.serviceId,
-					);
-					if (response?.state?.celsiusConverted == null) {
-						this.client.debug(
-							'No celsiusConverted returned from getFreezerTemperature state',
-						);
-						return -17.77; // Return -17.77C (0F) if no data
-					}
-					temp = Number(response?.state?.celsiusConverted);
-					break;
-				} catch (error) {
-					this.client.debug(
-						`error response from getFreezerTemperature: ${error}`,
-					);
-					return -17.77; // Return -17.77C (0F) on error
-				}
-			}
+		return this.getServiceTemperature(
+			findCurrentTemperatureService(this.deviceServices, FREEZER_DEVICE_TYPE),
+			-17.77, // Return -17.77C (0F) if no data
+		);
+	}
+
+	//=====================================================================================
+	async getServiceTemperature(
+		service: DeviceService | undefined,
+		defaultTemp: number,
+	): Promise<number> {
+		if (!service) {
+			return defaultTemp;
 		}
-		return temp;
+		try {
+			const response = await this.client.getServiceDetails(
+				this.deviceId,
+				service.serviceId,
+			);
+			if (response?.state?.celsiusConverted == null) {
+				this.client.debug('No celsiusConverted returned from getFreezerTemperature state');
+				return defaultTemp;
+			}
+			return Number(response.state.celsiusConverted);
+		} catch (error) {
+			this.client.debug(`error response from getFreezerTemperature: ${error}`);
+			return defaultTemp;
+		}
 	}
 
 	//=====================================================================================
 	async setFreezerTemperature(value: CharacteristicValue) {
+		this.freezerTargetTemperature = value as number;
+
 		const cmdBody = {
 			command: {
 				commandType: 'cloud.smarthq.command.temperature.set',
@@ -252,10 +274,12 @@ export class Freezer {
 	 * Handle requests to get the current value of the "Target Temperature" characteristic
 	 */
 
-	getFreezerTargetTemperature() {
-		const currentValue = this.freezerTargetTemperature;
-
-		return currentValue;
+	async getFreezerTargetTemperature(): Promise<number> {
+		// Use the last value set from HomeKit if the setpoint cannot be read
+		return this.getServiceTemperature(
+			findSetpointService(this.deviceServices, FREEZER_DEVICE_TYPE),
+			this.freezerTargetTemperature,
+		);
 	}
 
 	handleTemperatureDisplayUnitsGet() {
