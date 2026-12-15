@@ -54,6 +54,15 @@
           "functionBody": "return model.excludeFridgeServices !== true;"
         }
       },
+      "addDoorSensor": {
+        "type": "boolean",
+        "title": "Add Door Contact Sensor",
+        "description": "Shows Open when any door of the refrigerator is open.",
+        "default": false,
+        "condition": {
+          "functionBody": "return model.excludeFridgeServices !== true;"
+        }
+      },
       "addIceMaker": {
         "type": "boolean",
         "title": "Add Ice Maker Control",
@@ -289,6 +298,7 @@
             "addControlLock",
             "addDispenserLight",
             "addEnergyMonitor",
+            "addDoorSensor",
             "addIceMaker",
             "addInteriorLight",
             "addSabbathMode",
