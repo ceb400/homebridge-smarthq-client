@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/ceb400/homebridge-smarthq-client/compare/v1.4.0...v1.4.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* :memo: Update Readme.    Get Github tags/versions back in sync for Semantic Release flow ([c1425ac](https://github.com/ceb400/homebridge-smarthq-client/commit/c1425acb3acb23189f941834428367d689ab2ff2))
+
 # [1.4.0](https://github.com/ceb400/homebridge-smarthq-client/compare/v1.3.1...v1.4.0) (2026-12-21)
 
 
