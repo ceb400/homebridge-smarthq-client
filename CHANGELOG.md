@@ -1,3 +1,15 @@
+# [1.4.0](https://github.com/ceb400/homebridge-smarthq-client/compare/v1.3.1...v1.4.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* **test:** run Jest with VM module support ([#19](https://github.com/ceb400/homebridge-smarthq-client/issues/19)) ([ac35119](https://github.com/ceb400/homebridge-smarthq-client/commit/ac35119e936965940e467870ffa23e86c422cb85))
+
+
+### Features
+
+* :sparkles: Add optional door contact sensor for refrigerators ([3834af3](https://github.com/ceb400/homebridge-smarthq-client/commit/3834af3b72289edb6b1965ac52b4938e03c05375))
+
 <!-- @format -->
 
 ## [1.4.0](https://github.com/ceb400/homebridge-smarthq-client/compare/v1.3.1...v1.4.0) (2026-12-18)
