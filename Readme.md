@@ -196,9 +196,9 @@ will not be any tile/device shown in the Home app.
 ## Acknowledgements
 
 [donavanbecker](https://github.com/donavanbecker) for the excellent 'ge-smarthq' pkg.  
-[evan robert](https://github.com/actuallyevan) for contributing initial air conditioner device code
-[colemccarron](https://github.com/colemccarron) for contributing initial dehumidifier code
-[michael werle](https://github.com/mkw) for door contact sensor & thermostat fix for single purpose refr or freezer
+[evan robert](https://github.com/actuallyevan) for contributing initial air conditioner device code.  
+[colemccarron](https://github.com/colemccarron) for contributing initial dehumidifier code.   
+[michael werle](https://github.com/mkw) for door contact sensor & thermostat fix for single purpose refr or freezer.
 
 ## Feedback
 
