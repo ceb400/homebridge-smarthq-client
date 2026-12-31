@@ -1,3 +1,10 @@
+## [1.4.2](https://github.com/ceb400/homebridge-smarthq-client/compare/v1.4.1...v1.4.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump ge-smarthq for stability ([5dbf8fe](https://github.com/ceb400/homebridge-smarthq-client/commit/5dbf8fe2a7b73f8f98097a6e88b5170ef7b42783))
+
 ## [1.4.1](https://github.com/ceb400/homebridge-smarthq-client/compare/v1.4.0...v1.4.1) (2026-12-21)
 
 
